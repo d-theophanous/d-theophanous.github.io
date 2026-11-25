@@ -1,0 +1,248 @@
+---
+// The homepage. Content comes from src/data/site.ts and src/content/projects/.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site, skills, about, timeline, references } from '../data/site';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Base>
+  <div class="container">
+    <!-- INTRO -->
+    <section class="hero" id="intro">
+      <div class="hero-text">
+        <p class="hi">Hi,</p>
+        <h1>
+          I'm <span class="name">{site.name.split(' ')[0]}</span>, a {site.role} {site.intro}
+        </h1>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={`mailto:${site.email}`}>Get in touch</a>
+          <a class="btn" href="#projects">See projects ↓</a>
+        </div>
+      </div>
+      <img class="portrait" src={site.portrait} alt={site.portraitAlt} />
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <h2 class="section-label">Projects</h2>
+      <div class="stack">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <h2 class="section-label">Skills</h2>
+      <div class="skills">
+        {skills.map((s) => (
+          <div class="skill-group">
+            <h3>{s.group}</h3>
+            <ul class="chips">
+              {s.items.map((i) => <li class="chip">{i}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <h2 class="section-label">About</h2>
+      <div class="prose">
+        {about.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section" id="timeline">
+      <h2 class="section-label">Timeline</h2>
+      <ol class="timeline">
+        {timeline.map((t) => (
+          <li>
+            <span class="period">{t.period}</span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- REFERENCES -->
+    {references.length > 0 && (
+      <section class="section" id="references">
+        <h2 class="section-label">References</h2>
+        <div class="references">
+          {references.map((r) => (
+            <a class="reference" href={r.url} target="_blank" rel="noopener">
+              <p class="quote">“{r.quote}”</p>
+              <div class="author">
+                <span class="author-name">{r.name}</span>
+                <span class="author-role">{r.role}</span>
+              </div>
+              <span class="read">Read full reference ↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  /* ---------- Intro ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3.5rem;
+    padding: 5rem 0 5.5rem;
+  }
+  .hi {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .name {
+    color: var(--accent);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 3rem 0;
+      gap: 2.5rem;
+    }
+    .portrait {
+      max-width: 200px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      order: -1;
+    }
+  }
+
+  /* ---------- Projects ---------- */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .skill-group h3 {
+    font-size: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--border);
+  }
+  .timeline li {
+    position: relative;
+    padding: 0 0 2.25rem 1.75rem;
+  }
+  .timeline li:last-child {
+    padding-bottom: 0;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .period {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .timeline h3 {
+    font-size: 1.15rem;
+    margin: 0.2rem 0 0.4rem;
+  }
+  .timeline p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 65ch;
+  }
+
+  /* ---------- References ---------- */
+  .references {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .reference {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .reference:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .quote {
+    margin: 0;
+    font-style: italic;
+    color: #c3cad8;
+    flex: 1;
+  }
+  .author {
+    display: flex;
+    flex-direction: column;
+  }
+  .author-name {
+    font-weight: 600;
+  }
+  .author-role {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .read {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+</style>

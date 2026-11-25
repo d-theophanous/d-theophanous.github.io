@@ -1,0 +1,6 @@
+# Files that should never be uploaded to GitHub
+node_modules/
+dist/
+.astro/
+.DS_Store
+.Rhistory
