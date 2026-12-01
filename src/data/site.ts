@@ -20,7 +20,7 @@ export const site = {
   // The big headline on the homepage. The *name* part is highlighted automatically.
   role: 'game developer',
   intro:
-    'with a passion for applied games that give me the opportunity to make lasting change by combining my creativity and interest in problem solving.',
+    'with a passion for applied games that give me the opportunity to make lasting change by combining my creativity and problem solving skills.',
 
   // Put your photo in public/images/ and change the file name here.
   portrait: '/images/portrait.jpeg',
