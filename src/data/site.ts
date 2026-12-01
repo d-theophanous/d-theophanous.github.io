@@ -43,6 +43,7 @@ export const nav = [
   { label: 'About', href: '/#about' },
   { label: 'Timeline', href: '/#timeline' },
   { label: 'References', href: '/#references' },
+  { label: 'Hobbies', href: '/#hobbies' },
   { label: 'Contact', href: '/#contact' },
 ];
 
@@ -65,7 +66,7 @@ export const skills = [
   },
   {
     group: 'Spoken Languages',
-    items: ['German – Native', 'English – C1', 'Dutch – B1'],
+    items: ['German – Native', 'English – C1', 'Dutch – B1', 'Greek - A1'],
   },
 ];
 
@@ -115,5 +116,22 @@ export const references = [
     role: 'Professor of Experimental Psychology, Utrecht University',
     quote: 'Daniel has impressed me as an intelligent, open-minded, creative and enthusiastic student. Moreover he needed only minimal instructions to build really impressive experimental tasks. In short, I think Daniel will be an asset to your team.',
     url: '/references/Reference_Student_Assistant.pdf',
+  },
+];
+
+// Your hobbies, shown as small cards at the very bottom of the homepage.
+// "icon" is optional: any emoji works. Remove all entries to hide the section.
+export const hobbies = [
+  {
+    title: 'Sports',
+    text: 'I like most racket and ball sports. Currently playing badminton and sometimes squash.',
+  },
+  {
+    title: 'Music',
+    text: 'I love listening to music and play it myself. I have been playing guitar for years and covering game and film music is what stuck the most with me.',
+  },
+  {
+    title: 'Arts and Crafts',
+    text: 'When it comes to arts and crafts I am somewhat of a hobby collector. Everything that I can make with my hands, I want to try. Most recently, I have picked up embroidery.',
   },
 ];

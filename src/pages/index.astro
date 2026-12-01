@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, skills, about, timeline, references } from '../data/site';
+import { site, skills, about, timeline, references, hobbies } from '../data/site';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
@@ -86,6 +86,22 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
               </div>
               <span class="read">Read full reference ↗</span>
             </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- HOBBIES -->
+    {hobbies.length > 0 && (
+      <section class="section" id="hobbies">
+        <h2 class="section-label">Hobbies</h2>
+        <div class="hobbies">
+          {hobbies.map((h) => (
+            <div class="hobby">
+              {h.icon && <span class="hobby-icon" aria-hidden="true">{h.icon}</span>}
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -244,5 +260,31 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--accent);
+  }
+
+  /* ---------- Hobbies ---------- */
+  .hobbies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .hobby {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .hobby-icon {
+    display: block;
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .hobby h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .hobby p {
+    margin: 0;
+    color: var(--muted);
   }
 </style>
